@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>字检 · 截图字体与授权风险核查</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/image-checks.css"><link rel="stylesheet" href="/rights.css"><script type="module" src="/app.js"></script></head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">字<span>✓</span></span><span>字检<small>FONT CHECK</small></span></a>
+    <div class="workspace-tag"><span class="dot"></span>本地工作空间</div>
+    <nav aria-label="主导航"><button class="nav-item active" id="workspace"><span>▧</span> 检测工作台</button><button class="nav-item" id="history"><span>◷</span> 检测记录 <span class="nav-count" id="history-count">0</span></button><button class="nav-item" id="guide"><span>ⓘ</span> 使用说明</button></nav>
+    <div class="sidebar-bottom"><span class="mini-icon">Aa</span><p>看清字体，也看清依据。<small>识别字形 · 核对来源 · 留存记录</small></p><div class="version">本地版 0.1 <span>WINDOWS</span></div></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div><span class="breadcrumb">工作空间</span><span class="slash">/</span><strong>字体检测</strong></div><span class="local-pill"><span class="dot"></span>记录保存在本机</span></header>
+    <main>
+      <div class="page-heading"><div><div class="eyebrow">ENGLISH FONT IDENTITY & LICENSING</div><h1>识别英文字体，核清授权风险<span>。</span></h1><p>本机字形比对 × 外部英文字库辅助核对，区分字体识别与实际授权。</p></div><button id="new-job" class="button secondary">＋ 新建检测</button></div>
+      <ol class="steps" aria-label="检测步骤"><li class="current"><span>01</span> 上传与框选</li><li><span>02</span> 多源识别</li><li><span>03</span> 交叉核对</li><li class="steps-note">每次框选同一种字体，结果更容易核对。</li></ol>
+      <div class="work-grid">
+        <section class="panel image-panel" aria-labelledby="image-title">
+          <div class="panel-header"><h2 id="image-title">待检测图片</h2><span id="image-meta" class="subtle">PNG / JPG / WEBP</span></div>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="dropzone" id="dropzone"><span class="upload-symbol"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5"/><circle cx="12" cy="12" r="2"/><path d="m5 24 8-8 5 5 4-4 6 6M23 1v8M19 5h8"/></svg></span><strong>拖入英文截图，或点击上传</strong><span>也可以按 Ctrl + V 粘贴剪贴板图片</span><small>框选一行约 10–30 个字母，保留大小写、字距与标点</small></button>
+          <div id="canvas-box" class="canvas-box" hidden><canvas id="canvas" aria-label="图片预览；用鼠标拖动框选文字区域"></canvas><div class="canvas-hint">拖动框选同一种字体的文字区域</div></div>
+          <div class="image-toolbar"><div><span class="tiny-dot"></span><span id="crop-note">图片上传后，可拖动框选文字</span></div><div><button id="download-crop" class="text-button" disabled>下载框选图 ↓</button><button id="reset-crop" class="text-button" disabled>恢复整图</button><button id="replace-image" class="text-button">更换图片</button></div></div>
+          <div class="text-input-wrap"><label for="image-text">图片中的英文 <span>保留大小写与空格 · 留空尝试本机 OCR</span></label><input id="image-text" maxlength="80" placeholder="例如：Hamburgefonts 2026"><p class="field-note">文字须与框选区域完全一致，最多 80 字符；请裁出水平、纯色背景的一行。本机比对只覆盖已安装字体。</p></div>
+        </section>
+        <section class="panel sources-panel" aria-labelledby="source-title"><div class="panel-header"><h2 id="source-title">英文字体识别来源</h2><button class="text-button" id="check-health">检查连接 ↗</button></div><div id="providers" class="provider-list"></div><div class="source-note"><strong>外部字库如何参与核对？</strong><p>下载框选图 → 在官网识别 → 用“导入来源结果”保存候选。WhatTheFont、Matcherator 未自动接入；WhatFontIs 需官方 API 密钥。本机安装字体不代表拥有商用授权。</p></div></section>
+      </div>
+      <section class="panel context-panel" aria-labelledby="context-title"><div class="panel-header"><h2 id="context-title">这张截图将用于哪里？</h2><span class="subtle">授权随用途与主体核查</span></div><div class="context-fields"><div><label for="usage">使用场景</label><select id="usage"><option value="video">视频 / 自媒体</option></select></div><div><label for="holder">实际使用主体</label><input id="holder" maxlength="160" placeholder="公司全称或个人姓名，用于核对被授权人"></div><button id="save-context" class="button secondary" disabled>更新本次场景</button></div><p class="context-note">请先确认截图实际使用的字体，再逐项核查许可。软件给出授权风险线索，不能仅凭截图认定侵权。</p></section>
+      <details class="optional-checks"><summary>可选 · 图片内容与来源检查</summary><section class="panel image-methods-panel" aria-labelledby="image-methods-title"><div class="panel-header"><div class="results-heading"><h2 id="image-methods-title">图片内容与来源检查</h2><span class="tag">使用整图</span></div><span class="subtle">独立结果 · 不参与字体投票</span></div><div id="image-check-options" class="image-check-options"></div><p class="image-method-note">字体识别使用框选区域；图片检查使用缩放后的整张截图。TinEye 无密钥时仅提供官网辅助操作，不会自动反查。</p></section></details>
+      <div class="run-row"><p><span>↗</span> 默认仅在本机比对。勾选网络来源后才发送框选图；启用的图片检查会接收整图。记录保存在本机。</p><button id="start" class="button primary" disabled>开始英文字体检测 <span>→</span></button></div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="panel-header"><div class="results-heading"><h2 id="results-title">交叉核对结果</h2><span id="job-state" class="tag">等待图片</span></div><div class="result-actions"><button id="cancel" class="text-button danger" hidden>取消检测</button><button id="manual" class="text-button" disabled>导入来源结果</button><button id="aliases" class="text-button" disabled>名称别名</button><button id="export" class="button small secondary" disabled>导出报告 ↓</button></div></div>
+        <div class="result-metrics"><div><span>获得候选的来源</span><strong id="metric-sources">—</strong></div><div><span>跨来源重合候选</span><strong id="metric-overlap">—</strong></div><div><span>授权核查</span><strong class="metric-text">逐项核实</strong></div><p>识别一致只说明候选接近。<br>商用授权需要单独核查。</p></div>
+        <div id="results-empty" class="results-empty"><span>Aa<span>?</span></span><h3>让字体候选有据可查</h3><p>上传图片后，查看来源排名、候选交集与授权核查记录。</p></div>
+        <div id="job-results" hidden><div id="comparison-message" class="comparison-message"></div><div id="recognition-text" class="recognition-text"></div><div id="source-results" class="source-results"></div><div class="table-scroll"><table><thead><tr><th>候选字体</th><th>来源支持</th><th>各来源排名</th><th>授权核查</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="candidate-rows"></tbody></table></div><div class="table-footer"><span>按来源支持数和来源排名排序，不混合不同平台的相似度分数。</span><button id="retry-all" class="text-button">重新检测 ↻</button></div></div>
+      </section>
+      <section class="panel rights-panel" aria-labelledby="rights-title"><div class="panel-header"><h2 id="rights-title">字体授权风险核查</h2><span class="tag">与字形识别分开核实</span></div><div id="rights-results" class="rights-results" aria-live="polite"><div class="rights-intro"><span class="rights-monogram">字<span>?</span></span><div><strong>认出字体，是核查的第一步。</strong><p>确认字体版本，记录官方许可或购买凭证，核对用途、主体和期限。每条结果都能回看判断依据。</p></div></div></div></section>
+      <section class="panel image-results-panel" id="optional-image-results" hidden aria-labelledby="image-results-title"><div class="panel-header"><h2 id="image-results-title">图片检查结果</h2><span class="subtle" id="audit-target-note">123RF 风险估计 / TinEye 来源线索</span></div><div id="image-check-results" class="image-check-results"><p class="muted">上传图片并开始检测后，在这里查看两种图片检查结果。</p></div></section>
+      <footer class="page-footer"><span>字检 FONT CHECK</span><span>AI 生成的文字可能没有对应字库；未匹配到字体不代表没有版权风险。</span></footer>
+    </main>
+  </div>
+  <dialog id="modal"><div class="modal-header"><h2 id="modal-title"></h2><button id="close-modal" class="text-button" aria-label="关闭">✕</button></div><div id="modal-body"></div></dialog>
+</body></html>

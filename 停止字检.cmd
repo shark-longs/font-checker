@@ -1,0 +1,2 @@
+@echo off
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $port=if($env:FONTCHECK_PORT){$env:FONTCHECK_PORT}else{4320}; $base='http://127.0.0.1:'+ $port; try{$boot=Invoke-RestMethod ($base+'/api/bootstrap') -TimeoutSec 3; if($boot.application -ne 'font-checker'){throw 'Unknown service'}; Invoke-RestMethod ($base+'/api/shutdown') -Method Post -ContentType 'application/json' -Headers @{'X-FontCheck-Token'=$boot.token} -Body '{}' | Out-Null; Write-Host 'Stopped.'}catch{Write-Host $_.Exception.Message}"
